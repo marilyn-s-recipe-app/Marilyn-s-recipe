@@ -165,7 +165,7 @@ function wait(){view.name='wait';back.hidden=true;app.innerHTML=`<p class="note"
 function home(q=''){
   if(viewOnly)return wait();
   view.name='home';back.hidden=true;q=q.toLowerCase();
-  let h=q?'':`<img class="logo" src="icon-192.png" alt="Marilyn's Recipe"><h1>${t('summary')}</h1>`;
+  let h=q?'':`<img class="logo" src="cover.png" alt="Marilyn's Recipe" style="width:140px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;box-shadow:none"><h1>${t('summary')}</h1>`;
   const list=all().map(tr).filter(r=>!q||(r.title+' '+r.ing.map(x=>x[1]).join(' ')).toLowerCase().includes(q));
   CATS.concat([...new Set(list.map(r=>r.cat))].filter(c=>!CATS.includes(c))).forEach(c=>{
     const rs=list.filter(r=>r.cat===c);if(!rs.length)return;
