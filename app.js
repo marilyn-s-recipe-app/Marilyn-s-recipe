@@ -171,7 +171,7 @@ function home(q=''){
     const rs=list.filter(r=>r.cat===c);if(!rs.length)return;
     h+=`<h2 class="cat">${esc(cl(c))}</h2>`+rs.map(r=>`<button class="item" data-id="${r.id}">${esc(r.title)}</button>`).join('');
   });
-  if(!q)h+=`<button class="add" id="add">${t('add')}</button>`+`<button class="add" id="bk">${L3('Backup &amp; recover','Sauvegarde et récupération','Copia y recuperación')}</button>`+connectBlock();
+  if(!q)h+=`<button class="add" id="add">${t('add')}</button>`+`<button class="add" id="bk">${L3('Backup &amp; recover','Sauvegarde et récupération','Copia y recuperación')}</button>`+`<button class="add" id="emma">${L3('Export for Emma','Exporter pour Emma','Exportar para Emma')}</button>`+connectBlock();
   app.innerHTML=h;scrollTo(0,0);
 }
 function show(id){
@@ -300,6 +300,7 @@ app.addEventListener('click',e=>{
   if(x.id==='bk')return backupPage();
   if(x.dataset.share)return shareLink(x.dataset.share,x.dataset.title);
   if(x.id==='bk-exp')return exportBackup();
+  if(x.id==='emma')return exportEmma();
   if(x.dataset.snap!==undefined)return restoreSnap(+x.dataset.snap);
   if(x.id==='save')return saveForm(x.dataset.id);
   if(x.dataset.edit)return form(tr(find(x.dataset.edit)));
@@ -335,6 +336,45 @@ function exportBackup(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'MarilynRecipe',v:1,saved:day,custom:cache.custom,ovr:cache.ovr})],{type:'application/json'}));
   a.download='marilyns-recipe-backup-'+day+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},500);
   toast(L3('Backup file created ✓','Fichier de sauvegarde créé ✓','Archivo de copia creado ✓'),2500);}
+/* ---------- Export for Emma (reads only, never writes) ---------- */
+const isPhoto=s=>typeof s==='string'&&/^data:image\/|^[^\n]+\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?\S*)?$/i.test(s);
+function findPhotos(v,out){if(isPhoto(v))out.add(v);else if(v&&typeof v==='object')Object.values(v).forEach(x=>findPhotos(x,out));return out}
+const toJpeg=src=>new Promise((ok,no)=>{if(src.startsWith('data:image/jpeg;base64,'))return ok(src);
+  const i=new Image();i.crossOrigin='anonymous';
+  i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0);ok(c.toDataURL('image/jpeg',.92))}catch(e){no(e)}};
+  i.onerror=no;i.src=src});
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)};
+function recipeText(x,l){
+  const L=['['+l.toUpperCase()+'] '+x.title];
+  if(x.by)L.push('By: '+x.by);
+  if(x.ing&&x.ing.length)L.push('Ingredients:',...x.ing.map(([q,n])=>n?'- '+q+' '+n:q));
+  if(x.steps&&x.steps.length)L.push('Steps:',...x.steps.map((s,k)=>(k+1)+'. '+s));
+  if(x.notes&&x.notes.length)L.push('Notes:',...[].concat(x.notes).map(n=>'- '+n));
+  const known=['id','mine','v','title','by','ing','steps','notes','cat','edited','lang'];
+  Object.keys(x).filter(k=>!known.includes(k)).forEach(k=>{
+    const j=JSON.stringify(x[k],(key,v)=>isPhoto(v)?undefined:v);if(j!==undefined)L.push(k+': '+j)});
+  return L.join('\n')}
+async function exportEmma(){
+  try{
+    const items=[],used=new Set();
+    for(const r of all()){
+      let key=r.mine?r.id:slug(r.title);const base=key;for(let n=2;used.has(key);n++)key=base+'-'+n;used.add(key);
+      const texts=[],seen=new Set();
+      LANGS.forEach(l=>{const x=ver(r,l),s=recipeText(x,l),body=s.slice(s.indexOf(' ')+1);if(!seen.has(body)){seen.add(body);texts.push(s)}});
+      const main=ver(r,'en'),cat=main.cat||r.cat||'';
+      items.push({id:'marilyn-recipe-'+key,type:'note',title:main.title,date:null,
+        details:(cat?'Category: '+cat+'\n\n':'')+texts.join('\n\n'),tags:cat?['recipe',cat.toLowerCase()]:['recipe']});
+      const photos=findPhotos([r,r.mine?null:ovr()[r.id],LANGS.map(l=>ver(r,l))],new Set());
+      for(const src of photos)items.push({id:'marilyn-photo-'+key+'-'+hash(src),type:'note',title:'Photo: '+main.title,date:null,
+        details:await toJpeg(src),tags:['photo','recipe']});
+    }
+    const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const out={app:"Marilyn's Recipe",exported_at:d.toISOString().replace(/\.\d+Z$/,'Z'),items};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+    a.download='marilyn-recipes-export-'+day+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},500);
+    toast(L3('Export created ✓','Export créé ✓','Exportación creada ✓'),2500);
+  }catch(e){alert(L3('Export failed: a photo could not be read. Open the app online once, then try again.','Échec de l\'export : une photo est illisible. Ouvrez l\'application en ligne une fois, puis réessayez.','Error al exportar: no se pudo leer una foto. Abra la aplicación en línea una vez e inténtelo de nuevo.'))}}
 function restoreSnap(i){const s=(load('snaps')||[])[i];if(!s)return;
   if(confirm(L3('Restore the copy of '+s.d+'? Your current recipes will be replaced.','Restaurer la copie du '+s.d+' ? Vos recettes actuelles seront remplacées.','¿Restaurar la copia del '+s.d+'? Sus recetas actuales serán reemplazadas.'))){snap();applyData(s.custom||[],s.ovr||{})}}
 app.addEventListener('change',e=>{
