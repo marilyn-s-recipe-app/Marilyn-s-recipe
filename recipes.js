@@ -41,7 +41,23 @@ const RECIPES = [
 {cat:"Desserts",title:"Creamy Coconut Rice Pudding",
  ing:[["1 can (13.5 oz)","full-fat coconut milk"],["1 cup","water (or additional coconut milk)"],["½ cup","jasmine or short-grain rice"],["¼ to 1/3 cup","sugar or coconut sugar"],["½ teaspoon","ground cinnamon or 1 cinnamon stick"],["1 teaspoon","vanilla extract"],["1 pinch","salt"],["optional","toppings: shredded coconut, toasted nuts, raisins, lime zest"]],
  steps:["Rinse the rice under cold water and drain well.","In a saucepan, combine the coconut milk, water, rice, sugar, cinnamon and salt.","Bring to a gentle simmer over medium heat, stirring occasionally.","Reduce the heat to low, partially cover, and simmer for 20–25 minutes, until the rice is tender and the mixture has thickened.","Stir in the vanilla extract and cook for another 1–2 minutes, until creamy.","Remove from the heat and stir occasionally as it cools to help it thicken.","Serve warm or chilled, topped with the garnishes of your choice."],
- notes:[]}
+ notes:[]},
+{cat:"Drinks",title:"Mango Strawberry Pineapple Smoothie",
+ ing:[["½ cup","frozen mango chunks"],["½ cup","frozen strawberries"],["½ cup","pineapple chunks"],["½","small ripe banana"],["1 teaspoon","flaxseed"],["1 cup","coconut water"]],
+ steps:["Place all ingredients into the blending cup in the order listed.","Blend until smooth."],
+ notes:["Makes 1 serving. Prep 5 minutes."]},
+{cat:"Drinks",title:"Pineapple Lime Orange Juice",
+ ing:[["¼ cup","ice"],["1 cup","pineapple chunks"],["¼ inch","piece fresh ginger, peeled"],["¼","lime, peeled, seeds removed"],["¼","small jalapeño pepper, seeds removed"],["½ cup","orange juice"]],
+ steps:["Place all ingredients into the blending cup in the order listed.","Blend until smooth."],
+ notes:["Makes 1 serving. Prep 5 minutes."]},
+{cat:"Drinks",title:"Blueberry Banana Chocolate Smoothie",
+ ing:[["¾ cup","frozen blueberries"],["½","small ripe banana"],["½ teaspoon","unsweetened cocoa powder"],["¾ cup","unsweetened coconut milk"]],
+ steps:["Place all ingredients into the blending cup in the order listed.","Blend until smooth."],
+ notes:["Makes 1 serving. Prep 5 minutes."]},
+{cat:"Drinks",title:"Pineapple Mango Banana Juice",
+ ing:[["¼ cup","ice"],["¼ cup","pineapple chunks"],["¼ cup","mango chunks"],["¼","ripe banana"],["¼ cup","kale leaves"],["¼ cup","baby spinach"],["¼ cup","coconut water"]],
+ steps:["Place all ingredients into the blending cup in the order listed.","Blend until smooth."],
+ notes:["Makes 1 serving. Prep 5 minutes."]}
 ];
 
 /* ---- Translations (keyed by the English title). Add fr/es for each new recipe. ---- */
@@ -88,7 +104,23 @@ fr:{
  notes:["Servez chaud avec de la crème glacée à la vanille ou de la crème fouettée !"]},
 "Creamy Coconut Rice Pudding":{title:"Pouding de riz crémeux à la noix de coco",
  ing:[["1 boîte (13,5 oz)","lait de coco entier"],["1 tasse","eau (ou plus de lait de coco)"],["½ tasse","riz jasmin ou à grains courts"],["¼ à 1/3 tasse","sucre ou sucre de coco"],["½ c. à thé","cannelle moulue ou 1 bâton de cannelle"],["1 c. à thé","extrait de vanille"],["1 pincée","sel"],["facultatif","garnitures : noix de coco râpée, noix grillées, raisins secs, zeste de lime"]],
- steps:["Rincez le riz à l'eau froide et égouttez-le bien.","Dans une casserole, mélangez le lait de coco, l'eau, le riz, le sucre, la cannelle et le sel.","Portez à un doux frémissement à feu moyen, en remuant de temps en temps.","Réduisez à feu doux, couvrez partiellement et laissez mijoter 20 à 25 minutes, jusqu'à ce que le riz soit tendre et que le mélange ait épaissi.","Incorporez l'extrait de vanille et poursuivez la cuisson 1 à 2 minutes, jusqu'à ce que ce soit crémeux.","Retirez du feu et remuez de temps en temps pendant le refroidissement pour aider à épaissir.","Servez chaud ou froid, garni des garnitures de votre choix."]}
+ steps:["Rincez le riz à l'eau froide et égouttez-le bien.","Dans une casserole, mélangez le lait de coco, l'eau, le riz, le sucre, la cannelle et le sel.","Portez à un doux frémissement à feu moyen, en remuant de temps en temps.","Réduisez à feu doux, couvrez partiellement et laissez mijoter 20 à 25 minutes, jusqu'à ce que le riz soit tendre et que le mélange ait épaissi.","Incorporez l'extrait de vanille et poursuivez la cuisson 1 à 2 minutes, jusqu'à ce que ce soit crémeux.","Retirez du feu et remuez de temps en temps pendant le refroidissement pour aider à épaissir.","Servez chaud ou froid, garni des garnitures de votre choix."]},
+"Mango Strawberry Pineapple Smoothie":{title:"Smoothie mangue, fraise et ananas",
+ ing:[["½ tasse","morceaux de mangue surgelés"],["½ tasse","fraises surgelées"],["½ tasse","morceaux d’ananas"],["½","petite banane mûre"],["1 c. à thé","graines de lin"],["1 tasse","eau de coco"]],
+ steps:["Mettez tous les ingrédients dans le gobelet du blender dans l’ordre indiqué.","Mixez jusqu’à consistance lisse."],
+ notes:["Pour 1 portion. Préparation : 5 minutes."]},
+"Pineapple Lime Orange Juice":{title:"Jus d’ananas, lime et orange",
+ ing:[["¼ tasse","glaçons"],["1 tasse","morceaux d’ananas"],["¼ po","gingembre frais, pelé"],["¼","lime, pelée et épépinée"],["¼","petit piment jalapeño, épépiné"],["½ tasse","jus d’orange"]],
+ steps:["Mettez tous les ingrédients dans le gobelet du blender dans l’ordre indiqué.","Mixez jusqu’à consistance lisse."],
+ notes:["Pour 1 portion. Préparation : 5 minutes."]},
+"Blueberry Banana Chocolate Smoothie":{title:"Smoothie bleuet, banane et chocolat",
+ ing:[["¾ tasse","bleuets surgelés"],["½","petite banane mûre"],["½ c. à thé","cacao en poudre non sucré"],["¾ tasse","lait de coco non sucré"]],
+ steps:["Mettez tous les ingrédients dans le gobelet du blender dans l’ordre indiqué.","Mixez jusqu’à consistance lisse."],
+ notes:["Pour 1 portion. Préparation : 5 minutes."]},
+"Pineapple Mango Banana Juice":{title:"Jus ananas, mangue et banane",
+ ing:[["¼ tasse","glaçons"],["¼ tasse","morceaux d’ananas"],["¼ tasse","morceaux de mangue"],["¼","banane mûre"],["¼ tasse","feuilles de chou frisé"],["¼ tasse","jeunes épinards"],["¼ tasse","eau de coco"]],
+ steps:["Mettez tous les ingrédients dans le gobelet du blender dans l’ordre indiqué.","Mixez jusqu’à consistance lisse."],
+ notes:["Pour 1 portion. Préparation : 5 minutes."]}
 },
 es:{
 "Banana Oatmeal Bars":{title:"Barras de avena y banano",
@@ -132,5 +164,21 @@ es:{
  notes:["¡Sirve caliente con helado de vainilla o crema batida!"]},
 "Creamy Coconut Rice Pudding":{title:"Arroz con leche cremoso de coco",
  ing:[["1 lata (13.5 oz)","leche de coco entera"],["1 taza","agua (o más leche de coco)"],["½ taza","arroz jazmín o de grano corto"],["¼ a 1/3 taza","azúcar o azúcar de coco"],["½ cucharadita","canela molida o 1 rama de canela"],["1 cucharadita","extracto de vainilla"],["1 pizca","sal"],["opcional","coberturas: coco rallado, nueces tostadas, pasas, ralladura de limón"]],
- steps:["Enjuaga el arroz con agua fría y escúrrelo bien.","En una olla, mezcla la leche de coco, el agua, el arroz, el azúcar, la canela y la sal.","Lleva a un hervor suave a fuego medio, revolviendo de vez en cuando.","Baja el fuego, tapa parcialmente y cocina a fuego lento de 20 a 25 minutos, hasta que el arroz esté tierno y la mezcla espese.","Incorpora el extracto de vainilla y cocina 1 o 2 minutos más, hasta que quede cremoso.","Retira del fuego y revuelve de vez en cuando mientras se enfría para ayudar a que espese.","Sirve tibio o frío, con las coberturas que prefieras."]}
+ steps:["Enjuaga el arroz con agua fría y escúrrelo bien.","En una olla, mezcla la leche de coco, el agua, el arroz, el azúcar, la canela y la sal.","Lleva a un hervor suave a fuego medio, revolviendo de vez en cuando.","Baja el fuego, tapa parcialmente y cocina a fuego lento de 20 a 25 minutos, hasta que el arroz esté tierno y la mezcla espese.","Incorpora el extracto de vainilla y cocina 1 o 2 minutos más, hasta que quede cremoso.","Retira del fuego y revuelve de vez en cuando mientras se enfría para ayudar a que espese.","Sirve tibio o frío, con las coberturas que prefieras."]},
+"Mango Strawberry Pineapple Smoothie":{title:"Batido de mango, fresa y piña",
+ ing:[["½ taza","trozos de mango congelados"],["½ taza","fresas congeladas"],["½ taza","trozos de piña"],["½","banano maduro pequeño"],["1 cucharadita","linaza"],["1 taza","agua de coco"]],
+ steps:["Coloca todos los ingredientes en el vaso de la licuadora en el orden indicado.","Licúa hasta que quede suave."],
+ notes:["Rinde 1 porción. Preparación: 5 minutos."]},
+"Pineapple Lime Orange Juice":{title:"Jugo de piña, limón y naranja",
+ ing:[["¼ taza","hielo"],["1 taza","trozos de piña"],["¼ pulgada","jengibre fresco, pelado"],["¼","limón, pelado y sin semillas"],["¼","chile jalapeño pequeño, sin semillas"],["½ taza","jugo de naranja"]],
+ steps:["Coloca todos los ingredientes en el vaso de la licuadora en el orden indicado.","Licúa hasta que quede suave."],
+ notes:["Rinde 1 porción. Preparación: 5 minutos."]},
+"Blueberry Banana Chocolate Smoothie":{title:"Batido de arándanos, banano y chocolate",
+ ing:[["¾ taza","arándanos congelados"],["½","banano maduro pequeño"],["½ cucharadita","cacao en polvo sin azúcar"],["¾ taza","leche de coco sin azúcar"]],
+ steps:["Coloca todos los ingredientes en el vaso de la licuadora en el orden indicado.","Licúa hasta que quede suave."],
+ notes:["Rinde 1 porción. Preparación: 5 minutos."]},
+"Pineapple Mango Banana Juice":{title:"Jugo de piña, mango y banano",
+ ing:[["¼ taza","hielo"],["¼ taza","trozos de piña"],["¼ taza","trozos de mango"],["¼","banano maduro"],["¼ taza","hojas de col rizada"],["¼ taza","espinaca tierna"],["¼ taza","agua de coco"]],
+ steps:["Coloca todos los ingredientes en el vaso de la licuadora en el orden indicado.","Licúa hasta que quede suave."],
+ notes:["Rinde 1 porción. Preparación: 5 minutos."]}
 }};
