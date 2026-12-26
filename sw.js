@@ -1,4 +1,4 @@
-const C='marilyn-v13',F=['./','index.html','style.css','app.js','recipes.js','manifest.webmanifest','icon-192.png','icon-512.png','cover.png'];
+const C='marilyn-v14',F=['./','index.html','style.css','app.js','recipes.js','manifest.webmanifest','icon-192.png','icon-512.png','cover.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Online: always fetch the newest files. Offline: use the saved copy.
