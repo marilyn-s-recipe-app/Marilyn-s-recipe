@@ -164,7 +164,7 @@ document.head.appendChild(Object.assign(document.createElement('style'),{textCon
 function wait(){view.name='wait';back.hidden=true;app.innerHTML=`<p class="note">${t(waited?'notFound':'loading')}</p>`}
 function home(q=''){
   if(viewOnly)return wait();
-  view.name='home';back.hidden=true;q=q.toLowerCase();
+  view.name='home';back.hidden=true;illus='';q=q.toLowerCase();
   let h=q?'':`<img class="logo" src="cover.png" alt="Marilyn's Recipe" style="width:140px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;box-shadow:none"><h1>${t('summary')}</h1>`;
   const list=all().map(tr).filter(r=>!q||(r.title+' '+r.ing.map(x=>x[1]).join(' ')).toLowerCase().includes(q));
   CATS.concat([...new Set(list.map(r=>r.cat))].filter(c=>!CATS.includes(c))).forEach(c=>{
@@ -179,7 +179,8 @@ const PHOTO_DB='https://marilyn-s-recipe-default-rtdb.firebaseio.com/photo/';
 const photos={},photoAt={};
 const CAM='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 document.head.appendChild(Object.assign(document.createElement('style'),{textContent:
-`.cam{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:8px auto;border-radius:50%;border:1px solid #e6d3b3;background:#fff;color:#5a3a22;cursor:pointer}
+`.cam[hidden]{display:none}.cam[aria-pressed=true]{background:#5a3a22;color:#fff}
+.cam{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:8px auto;border-radius:50%;border:1px solid #e6d3b3;background:#fff;color:#5a3a22;cursor:pointer}
 .photo img{display:block;width:100%;height:auto;margin:8px 0;border-radius:8px;cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:99;overflow:auto;background:#000;display:flex;cursor:zoom-out}#zoom img{width:100%;height:auto;margin:auto}`}));
 function keepPhoto(k,v){photos[k]=v;try{v?localStorage.setItem('ph_'+k,v):localStorage.removeItem('ph_'+k)}catch(e){}}
@@ -187,9 +188,14 @@ function cachedPhoto(k){if(photos[k]===undefined){try{photos[k]=localStorage.get
 async function getPhoto(k){
   try{const r=await fetch(PHOTO_DB+k+'.json');if(r.ok){const v=await r.json();keepPhoto(k,typeof v==='string'&&v.startsWith('data:image/')?v:null)}}catch(e){}
   return cachedPhoto(k)}
+let illus='';   // key of the recipe currently shown illustrated
 function drawPhoto(k,title){
   const el=document.querySelector('.photo');if(!el||el.dataset.k!==k)return;
-  const v=cachedPhoto(k);el.innerHTML=v?`<img src="${esc(v)}" alt="${esc(title)}">`:''}
+  const v=cachedPhoto(k),on=!!v&&illus===k,cam=document.querySelector('[data-cam]');
+  el.innerHTML=on?`<img src="${esc(v)}" alt="${esc(title)}">`+(viewOnly?'':`<p class="tools"><button data-chg>${L3('Change photo','Changer la photo','Cambiar la foto')}</button></p>`):'';
+  document.getElementById('orig').hidden=on;
+  cam.hidden=viewOnly&&!v;cam.setAttribute('aria-pressed',on);
+  cam.setAttribute('aria-label',on?L3('Original recipe','Recette originale','Receta original'):v?L3('Illustrated recipe','Recette illustrée','Receta ilustrada'):L3('Add a photo','Ajouter une photo','Agregar una foto'))}
 function loadPhoto(k,title){
   drawPhoto(k,title);
   if(Date.now()-(photoAt[k]||0)<60000)return;photoAt[k]=Date.now();
@@ -204,12 +210,15 @@ app.addEventListener('change',async e=>{
   toast(L3('Sending the photo…','Envoi de la photo…','Enviando la foto…'));
   try{const data=await shrink(f),r=await fetch(PHOTO_DB+k+'.json',{method:'PUT',body:JSON.stringify(data)});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    keepPhoto(k,data);photoAt[k]=Date.now();drawPhoto(k,document.querySelector('#app h1').textContent);
+    keepPhoto(k,data);photoAt[k]=Date.now();illus=k;drawPhoto(k,document.querySelector('#app h1').textContent);
     toast(L3('Photo shared ✓','Photo partagée ✓','Foto compartida ✓'),2500);
   }catch(err){toast(L3('Photo not saved','Photo non enregistrée','Foto no guardada')+' ('+err.message+')',8000)}
 });
 app.addEventListener('click',e=>{
-  if(e.target.closest('[data-cam]'))return document.getElementById('ph-file').click();
+  if(e.target.closest('[data-chg]'))return document.getElementById('ph-file').click();
+  if(e.target.closest('[data-cam]')){const k=document.querySelector('.photo').dataset.k;
+    if(!cachedPhoto(k)){if(!viewOnly)document.getElementById('ph-file').click();return}
+    illus=illus===k?'':k;drawPhoto(k,document.querySelector('#app h1').textContent);return scrollTo(0,0)}
   const img=e.target.closest('.photo img');if(!img)return;
   const z=document.createElement('div');z.id='zoom';z.innerHTML=`<img src="${esc(img.src)}" alt="">`;z.onclick=()=>z.remove();document.body.appendChild(z)});
 addEventListener('hashchange',()=>{const z=document.getElementById('zoom');if(z)z.remove()});
@@ -217,13 +226,15 @@ addEventListener('hashchange',()=>{const z=document.getElementById('zoom');if(z)
 function show(id){
   const raw=find(id);if(!raw)return home();
   const r=tr(raw);view.name='show';view.id=id;back.hidden=viewOnly;
-  let h=`<div class="by">${r.by?t('by')+esc(r.by):t('recipe')}</div><h1>${esc(r.title)}</h1>`+(viewOnly?'':`<button class="cam" data-cam aria-label="${L3('Add a photo','Ajouter une photo','Agregar una foto')}">${CAM}</button><input id="ph-file" data-k="${esc(keyOf(raw))}" type="file" accept="image/*" hidden>`)+`<div class="photo" data-k="${esc(keyOf(raw))}"></div><div class="sub">${t('ingredients')}</div><table>`;
+  let h=`<div class="by">${r.by?t('by')+esc(r.by):t('recipe')}</div><h1>${esc(r.title)}</h1>`;
+  const k=esc(keyOf(raw));
+  h=`<button class="cam" data-cam>${CAM}</button>`+(viewOnly?'':`<input id="ph-file" data-k="${k}" type="file" accept="image/*" hidden>`)+`<div class="photo" data-k="${k}"></div><div id="orig">`+h+`<div class="sub">${t('ingredients')}</div><table>`;
   r.ing.forEach(([q,n])=>h+=n?`<tr><td class="q">${esc(q)}</td><td>${esc(n)}</td></tr>`:`<tr><td class="g" colspan="2">${esc(q)}</td></tr>`);
   h+=`</table>`;
   if(r.steps.length){h+=`<div class="sub">${t('prep')}</div><ol>`;r.steps.forEach((s,k)=>h+=`<li><b>${roman(k)}</b><span>${esc(s)}</span></li>`);h+=`</ol>`}
   if(r.notes&&r.notes.length)h+=`<div class="sub">${t('know')}</div>`+r.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('');
   if(!viewOnly)h+=`<p class="tools"><button data-edit="${r.id}">${t('edit')}</button>`+(r.mine?` <button data-del="${r.id}">${t('del')}</button>`:'')+`</p>`+qrBlock(raw,r.title);
-  app.innerHTML=h;scrollTo(0,0);loadPhoto(keyOf(raw),r.title);
+  app.innerHTML=h+'</div>';scrollTo(0,0);loadPhoto(keyOf(raw),r.title);
 }
 
 /* ---------- Add / edit (custom recipes, saved on this device) ---------- */
