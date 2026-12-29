@@ -77,7 +77,11 @@ const RECIPES = [
 {cat:"Salads",title:"Homemade Mayonnaise",
  ing:[["1","large egg"],["1 tablespoon","lemon juice or white vinegar"],["1 teaspoon","Dijon mustard"],["¼ to ½ teaspoon","salt"],["¼ teaspoon","pepper"],["1 cup","avocado oil"]],
  steps:["Put all the ingredients in a container, adding the oil last on top.","Blend with an immersion blender."],
- notes:["Contains raw egg: use a pasteurized egg and keep refrigerated."]}
+ notes:["Contains raw egg: use a pasteurized egg and keep refrigerated."]},
+{cat:"Desserts",title:"Keto Avocado Key Lime Pie",by:"Carine Claudepierre",
+ ing:[["CRUST",""],["1 cup","raw almonds"],["⅓ cup","raw cashews"],["¾ cup","unsweetened desiccated coconut"],["½ cup","sugar-free maple syrup or powdered erythritol"],["¼ teaspoon","vanilla extract"],["¼ teaspoon","salt"],["3 tablespoons","coconut oil, melted"],["FILLING",""],["1½ cups","avocado (about 3)"],["¾ cup","coconut oil"],["¼ cup","unsweetened coconut milk"],["⅓ cup + 2 tablespoons","lime juice"],["1","lime, zested"],["⅓ cup + 2 tablespoons","sugar-free maple syrup or powdered erythritol"]],
+ steps:["Process all the crust ingredients on high for 1–2 minutes, scraping the sides every 30 seconds, until sticky. If crumbly, add 1–2 tablespoons of water.","Press into an 8-inch removable-bottom tart pan or glass pie dish, about 3–4 mm thick. Freeze while you make the filling.","Blend all the filling ingredients except the zest until smooth and creamy.","Stir in the zest with a spatula.","Spread the filling over the crust. Freeze at least 1 hour or refrigerate 3 hours.","Unmold and slice."],
+ notes:["Makes 12 servings (6.2 g net carbs each). Prep 20 minutes, total 1 hour 20 minutes.","Keeps up to 5 days in the fridge in a covered cake box."]}
 ];
 
 /* ---- Translations (keyed by the English title). Add fr/es for each new recipe. ---- */
@@ -160,7 +164,11 @@ fr:{
 "Homemade Mayonnaise":{title:"Mayonnaise maison",
  ing:[["1","gros œuf"],["1 c. à soupe","jus de citron ou vinaigre blanc"],["1 c. à thé","moutarde de Dijon"],["¼ à ½ c. à thé","sel"],["¼ c. à thé","poivre"],["1 tasse","huile d’avocat"]],
  steps:["Mettez tous les ingrédients dans un contenant, en versant l’huile en dernier sur le dessus.","Mixez au mélangeur à immersion."],
- notes:["Contient de l’œuf cru : utilisez un œuf pasteurisé et gardez au réfrigérateur."]}
+ notes:["Contient de l’œuf cru : utilisez un œuf pasteurisé et gardez au réfrigérateur."]},
+"Keto Avocado Key Lime Pie":{title:"Tarte keto à l’avocat et à la lime",
+ ing:[["CROÛTE",""],["1 tasse","amandes crues"],["⅓ tasse","noix de cajou crues"],["¾ tasse","noix de coco râpée non sucrée"],["½ tasse","sirop d’érable sans sucre ou érythritol en poudre"],["¼ cuillère à thé","extrait de vanille"],["¼ cuillère à thé","sel"],["3 cuillères à soupe","huile de coco fondue"],["GARNITURE",""],["1½ tasse","avocat (environ 3)"],["¾ tasse","huile de coco"],["¼ tasse","lait de coco non sucré"],["⅓ tasse + 2 cuillères à soupe","jus de lime"],["1","lime, son zeste"],["⅓ tasse + 2 cuillères à soupe","sirop d’érable sans sucre ou érythritol en poudre"]],
+ steps:["Mixer tous les ingrédients de la croûte à puissance élevée 1 à 2 minutes, en raclant les parois toutes les 30 secondes, jusqu’à obtenir une pâte collante. Si elle s’émiette, ajouter 1 à 2 cuillères à soupe d’eau.","Presser dans un moule à tarte à fond amovible de 8 pouces (20 cm) ou un plat en verre, sur environ 3 à 4 mm d’épaisseur. Mettre au congélateur pendant la préparation de la garniture.","Mixer tous les ingrédients de la garniture, sauf le zeste, jusqu’à obtenir une crème lisse.","Incorporer le zeste à la spatule.","Étaler la garniture sur la croûte. Congeler au moins 1 heure ou réfrigérer 3 heures.","Démouler et trancher."],
+ notes:["Donne 12 portions (6,2 g de glucides nets chacune). Préparation 20 minutes, temps total 1 h 20.","Se conserve jusqu’à 5 jours au réfrigérateur dans une boîte à gâteau fermée."]}
 },
 es:{
 "Banana Oatmeal Bars":{title:"Barras de avena y banano",
@@ -240,5 +248,9 @@ es:{
 "Homemade Mayonnaise":{title:"Mayonesa casera",
  ing:[["1","huevo grande"],["1 cucharada","jugo de limón o vinagre blanco"],["1 cucharadita","mostaza de Dijon"],["¼ a ½ cucharadita","sal"],["¼ cucharadita","pimienta"],["1 taza","aceite de aguacate"]],
  steps:["Pon todos los ingredientes en un recipiente, agregando el aceite al final, encima.","Licúa con una batidora de inmersión."],
- notes:["Contiene huevo crudo: usa un huevo pasteurizado y guárdala en el refrigerador."]}
+ notes:["Contiene huevo crudo: usa un huevo pasteurizado y guárdala en el refrigerador."]},
+"Keto Avocado Key Lime Pie":{title:"Pay keto de aguacate y limón verde",
+ ing:[["BASE",""],["1 taza","almendras crudas"],["⅓ taza","semillas de marañón crudas"],["¾ taza","coco rallado sin azúcar"],["½ taza","sirope de arce sin azúcar o eritritol en polvo"],["¼ cucharadita","extracto de vainilla"],["¼ cucharadita","sal"],["3 cucharadas","aceite de coco derretido"],["RELLENO",""],["1½ tazas","aguacate (unos 3)"],["¾ taza","aceite de coco"],["¼ taza","leche de coco sin azúcar"],["⅓ taza + 2 cucharadas","jugo de limón verde"],["1","limón verde, su ralladura"],["⅓ taza + 2 cucharadas","sirope de arce sin azúcar o eritritol en polvo"]],
+ steps:["Procesa todos los ingredientes de la base a velocidad alta de 1 a 2 minutos, raspando los lados cada 30 segundos, hasta que quede pegajosa. Si se desmorona, agrega 1 o 2 cucharadas de agua.","Presiona en un molde de tarta de 8 pulgadas (20 cm) con fondo desmontable o en uno de vidrio, con unos 3 a 4 mm de grosor. Congela mientras preparas el relleno.","Licúa todos los ingredientes del relleno, excepto la ralladura, hasta que quede suave y cremoso.","Incorpora la ralladura con una espátula.","Extiende el relleno sobre la base. Congela al menos 1 hora o refrigera 3 horas.","Desmolda y corta."],
+ notes:["Rinde 12 porciones (6,2 g de carbohidratos netos cada una). Preparación 20 minutos, tiempo total 1 h 20.","Se conserva hasta 5 días en el refrigerador en una caja para pastel tapada."]}
 }};
